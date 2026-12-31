@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Claude Pet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="عيلة مصرية صغيرة عايشة فوق شريط المهام: مزرعة على النيل، دومينو وشطرنج أونلاين، ومساعد بيدوّرلك على ملفاتك. مجاني لويندوز.">
+<meta property="og:title" content="Claude Pet"><meta property="og:description" content="عيلة مصرية عايشة فوق شريط المهام"><meta property="og:image" content="img/farm.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--sky:#3c9be0;--night:#0c1331;--ink:#14213d;--orange:#d9572b;--sun:#ffd23f;--grass:#5b9a3c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,"Readex Pro",Tahoma,sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,68px)}h2{font-size:clamp(32px,4vw,50px)}h3{font-size:25px}
+p{margin:0;max-width:62ch}img{max-width:100%;display:block}a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:12px}
+
+.hero{background:linear-gradient(#2a7fc9,var(--sky));color:#fff}
+nav{display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;padding:16px max(5vw,16px);max-width:1328px;margin:auto}
+nav b{font:400 26px Lalezar,Tahoma,sans-serif;margin-inline-end:auto}nav a{text-decoration:none;padding:9px 0}nav a:hover{text-decoration:underline}
+.top{padding:clamp(14px,2vw,28px) max(5vw,16px) 0;text-align:center}.top p{margin:14px auto 26px;font-size:19px}
+.get{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:grid;grid-template-columns:30px auto;column-gap:13px;align-items:center;text-align:start;min-height:66px;padding:9px 24px;border-radius:16px;text-decoration:none;background:#fff;color:var(--ink);line-height:1.35}
+.btn svg{width:30px;height:30px;grid-row:span 2;fill:currentColor}.btn b{font-weight:600}.btn small{font-size:14px}
+.btn.main{background:var(--sun)}a.btn:hover{transform:translateY(-2px)}.btn.soon{background:#1d5f9c;color:#fff}
+.note{font-size:15px;margin-top:16px!important;min-height:27px}
+.land{height:clamp(230px,27vw,460px);background:url(img/farm.jpg) 38% 100%/cover;margin-top:-10px;position:relative;-webkit-mask:linear-gradient(transparent,#000 90px);mask:linear-gradient(transparent,#000 90px)}
+.desk{position:relative;overflow:hidden}.desk .grass{height:64px;background:linear-gradient(#649a3e,#53853a)}
+.fam{position:absolute;bottom:52px;left:50%;width:1040px;max-width:none;transform:translateX(-50%)}
+.bar{position:relative;height:52px;background:#1b2338;display:flex;align-items:center;justify-content:center;gap:12px;direction:ltr}
+.bar i{width:26px;height:26px;border-radius:7px;background:#3a4668}.bar i:first-child{background:#58b4f0}.bar i:nth-child(3){background:#e8b84a}.bar i:nth-child(4){background:var(--orange)}
+.bar time{position:absolute;right:18px;color:#d6def5;font-size:14px}
+
+.do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:40px}.do h3{color:var(--orange);margin-bottom:6px}
+.eve{background:var(--night) url(img/night.jpg) 30% 100%/auto clamp(250px,34vw,500px) no-repeat;color:#fff;padding-bottom:clamp(270px,37vw,540px)}.eve p{margin-top:12px;font-size:19px}
+.play{background:#0f4a3c;color:#fff}.games{display:grid;grid-template-columns:1.72fr 1fr;gap:28px;margin-top:36px;align-items:start}.games img{border-radius:14px;width:100%}.games h3{margin:18px 0 4px;color:var(--sun)}
+.dream{background:#465a78;color:#fff;text-align:center;padding-bottom:28px}.dream p{margin:10px auto 26px}.dream img{margin:auto}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px}ol{padding-inline-start:26px;margin:18px 0 0}li{margin-bottom:12px;padding-inline-start:6px}li::marker{color:var(--orange);font-weight:600}
+details{border-bottom:2px solid #e2e6ef;padding:4px 0}summary{cursor:pointer;font-weight:600;padding:12px 0}details p{padding-bottom:16px}
+.end{background:var(--orange);color:#fff;text-align:center}.end .get{margin-top:26px}.end .btn.soon{background:#a63c18}
+footer{background:#14213d;color:#d6def5;padding:26px max(5vw,16px);font-size:15px;text-align:center}footer p{margin:auto}
+@media(max-width:820px){.do,.games,.how{grid-template-columns:minmax(0,1fr)}.fam{width:720px;left:44%}.games .chess{max-width:420px}nav a.x{display:none}}
+@media(max-width:520px){.fam{left:calc(50% - 194px)}.btn{width:100%;max-width:330px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav><b>Claude Pet</b><a class="x" href="#do">بيعمل إيه</a><a class="x" href="#play">الألعاب</a><a href="#how">التركيب</a></nav>
+  <div class="top">
+    <h1>عيلة مصرية عايشة فوق شريط المهام</h1>
+    <p>كلود وكلودة وعيالهم بيتمشوا على شاشتك، بيزرعوا أرضهم على النيل، وبيقوموا يجيبولك الملف اللي بتدوّر عليه.</p>
+    <div class="get" id="get"></div>
+    <p class="note" id="ver">مجاني، لويندوز 10 و11</p>
+  </div>
+  <div class="desk"><div class="land" role="img" aria-label="مزرعة على النيل فيها حيوانات وزرع ومراكب شراعية"></div><div class="grass"></div>
+    <img class="fam" src="img/family.png" width="1040" height="150" alt="العيلة واقفة جنب بيتها فوق شريط المهام">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><time id="now"></time></div></div>
+</header>
+
+<main>
+<section class="band" id="do"><div class="in">
+  <h2>بيته عندك، وشغله عندك</h2>
+  <div class="do">
+    <div><h3>بيدوّر ويجيب</h3><p>قوله اسم الملف حتى لو مش فاكره بالظبط. بيدوّر في كل الهاردات ويطلعلك من البيت شايل اللي لقاه.</p></div>
+    <div><h3>بيفتح ويكتب كود</h3><p>«افتحلي الواتساب» وهيشدّهولك من شريط المهام. واطلب منه كود يكتبه بالقلم جوه البرنامج اللي مفتوح قدامك.</p></div>
+    <div><h3>عيلة بتكبر</h3><p>بيخلّفوا، والعيال بيكبروا ويتجوزوا وييجوا يزوروا. كل واحد فيهم ليه اسم وحكاية ومكان في شجرة العيلة.</p></div>
+    <div><h3>جروب العيلة</h3><p>كلّمهم كلهم في جروب واحد وهيردوا عليك. الردود الذكية بتشتغل بـ Claude Code لو متسطب على جهازك.</p></div>
+    <div><h3>شات الصحاب</h3><p>كلّم اللي على نفس الشبكة على طول، واللي بعيد بكود دعوة: صور وملفات وتسجيلات صوت وحالات، والرسايل متشفرة.</p></div>
+    <div><h3>مؤدب</h3><p>بيستخبى لما تفتح حاجة على الشاشة كلها، ومبيخطفش الكتابة منك، وأي حاجة مش عاجباك بتتقفل من الظبط.</p></div>
+  </div>
+</div></section>
+
+<section class="band eve"><div class="in"><h2>الليل عندهم لما يبقى ليل عندك</h2><p>الشمس والقمر ماشيين على ساعة جهازك. الصبح زرع وحصاد، وبالليل الحيوانات بتنام والنور بيولّع في الزريبة.</p></div></section>
+
+<section class="band play" id="play"><div class="in">
+  <h2>دومينو وشطرنج، وبعدها الحساب</h2>
+  <div class="games">
+    <div><img src="img/domino.png" width="1180" height="752" loading="lazy" alt="شاشة مراجعة دور دومينو بتشرح كل لعبة"><h3>الدومينو</h3><p>اتنين، أو أربعة زوجي وكل واحد يختار كرسيه. وبعد الدور مراجعة كاملة: فين كانت الغلطة، وفين كانت اللعبة العبقرية.</p></div>
+    <div class="chess"><img src="img/chess.png" width="625" height="632" loading="lazy" alt="رقعة شطرنج في نص الدور"><h3>الشطرنج</h3><p>العب مع كلود أو مع صاحبك، وراجع الدور نقلة نقلة، وحلّ ألغاز طالعة من غلطاتك إنت.</p></div>
+  </div>
+</div></section>
+
+<section class="band dream"><h2>ولما ينام، بيحلم</h2><p>استنى عليه لما ينام وشوف بيحلم بإيه.</p><img src="img/dreams.png" width="1500" height="600" loading="lazy" alt="فقاعات أحلام مختلفة: منطاد وتوك توك وصيد سمك ومركب"></section>
+
+<section class="band" id="how"><div class="in how">
+  <div><h2>التركيب في دقيقة</h2><ol>
+    <li>نزّل الملف وافتحه.</li>
+    <li>ويندوز ممكن يقولك «Windows protected your PC» عشان البرنامج لسه مش متسجل بشهادة. لو نزّلته من الصفحة دي، دوس «More info» وبعدها «Run anyway».</li>
+    <li>دوس «سطّب»، وكلود هيسألك تحب يناديك إيه.</li>
+  </ol></div>
+  <div><h2>أسئلة بتتسأل</h2>
+    <details open><summary>بيحدّث نفسه؟</summary><p>أيوه. بينزّل النسخة الجديدة لوحده ويركّبها لما تقفله وتفتحه، وعيلتك وإعداداتك بتفضل زي ما هي. وتقدر تقفل ده من الظبط.</p></details>
+    <details><summary>بياناتي بتروح فين؟</summary><p>كل حاجة محفوظة على جهازك. اللي بيطلع بره هو اللي إنت بتطلبه: رسايلك لصحابك، وكلامك مع كلود لو مشغّل الردود الذكية، والطقس لو كتبت مدينتك. وبيسأل الصفحة دي عن النسخ الجديدة من غير ما يبعت حاجة عنك.</p></details>
+    <details><summary>عندي النسخة 1.8 أو أقدم</summary><p>نزّل من هنا مرة واحدة وسطّب فوقها، ومن بعدها هيحدّث نفسه. مفيش حاجة هتضيع.</p></details>
+    <details><summary>أمسحه إزاي؟</summary><p>من «Apps» في إعدادات ويندوز زي أي برنامج، وهيسألك تمسح بياناتك معاه ولا تسيبها.</p></details>
+  </div>
+</div></section>
+</main>
+
+<section class="band end"><h2>البيت جاهز، ناقص شاشتك</h2><div class="get" id="get2"></div></section>
+<footer><p>Claude Pet برنامج شخصي معمول للضحك واللمّة. مش منتج رسمي من Anthropic ومالوش علاقة بيها.</p></footer>
+
+<script>
+{
+const base='https://github.com/0AbdElRahman-Mohamed0/Clod-Beik-Host/releases/latest/download/';
+const icon={win:'<path d="M2 5.2 13 3.7v11.6H2zM14.4 3.5 30 1.3v14H14.4zM2 16.7h11v11.6L2 26.8zM14.4 16.7H30v14l-15.6-2.2z"/>',
+ tux:'<circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="5" cy="16" r="3.6"/><circle cx="21.5" cy="6" r="3.6"/><circle cx="21.5" cy="26" r="3.6"/>',
+ mac:'<path d="M5 5h22a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H19v3h4v3H9v-3h4v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm1 3v12h20V8z"/>'};
+const btn=(i,name,sub,href,main)=>`<${href?`a href="${href}"`:'span'} class="btn${main?' main':''}${href?'':' soon'}"><svg viewBox="0 0 32 32" aria-hidden="true">${icon[i]}</svg><b>${name}</b><small>${sub}</small></${href?'a':'span'}>`;
+function show(l){ const h=btn('win','تحميل لويندوز','ويندوز 10 و11',base+'ClaudePet-Setup.exe',true)+(l&&l.linux===true?btn('tux','تحميل للينكس','أوبونتو 24.04 لحد 25.10',base+'claude-pet.deb'):btn('tux','لينكس','أوبونتو، قريبًا'))+btn('mac','ماك','قريبًا'); for(const id of ['get','get2']) document.getElementById(id).innerHTML=h; }
+show(null);
+fetch('latest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(l=>{ if(!l||!/^[\d.]+$/.test(l.version)) return; show(l); const d=new Date(l.date); document.getElementById('ver').textContent=`مجاني. آخر نسخة ${l.version}`+(isNaN(d)?'':` بتاريخ ${d.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})}`)+(l.size>0?`، حجمها ${(l.size/1048576).toFixed(1)} ميجا`:''); }).catch(()=>{});
+const tick=()=>document.getElementById('now').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); tick(); setInterval(tick,20000);
+}
+</script>
+</body>
+</html>
