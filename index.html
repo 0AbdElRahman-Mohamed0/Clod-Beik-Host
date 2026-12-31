@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Claude Pet</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="عيلة مصرية صغيرة عايشة فوق شريط المهام: مزرعة على النيل، دومينو وشطرنج أونلاين، ومساعد بيدوّرلك على ملفاتك. مجاني لويندوز.">
+<meta name="description" content="عيلة مصرية صغيرة عايشة فوق شريط المهام: مزرعة على النيل، دومينو وشطرنج أونلاين، ومساعد بيدوّرلك على ملفاتك. مجاني لويندوز وأوبونتو.">
 <meta property="og:title" content="Claude Pet"><meta property="og:description" content="عيلة مصرية عايشة فوق شريط المهام"><meta property="og:image" content="img/farm.jpg">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@ nav b{font:400 26px Lalezar,Tahoma,sans-serif;margin-inline-end:auto}nav a{text-
 .eve{background:var(--night) url(img/night.jpg) 30% 100%/auto clamp(250px,34vw,500px) no-repeat;color:#fff;padding-bottom:clamp(270px,37vw,540px)}.eve p{margin-top:12px;font-size:19px}
 .play{background:#0f4a3c;color:#fff}.games{display:grid;grid-template-columns:1.72fr 1fr;gap:28px;margin-top:36px;align-items:start}.games img{border-radius:14px;width:100%}.games h3{margin:18px 0 4px;color:var(--sun)}
 .dream{background:#465a78;color:#fff;text-align:center;padding-bottom:28px}.dream p{margin:10px auto 26px}.dream img{margin:auto}
-.how{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px}ol{padding-inline-start:26px;margin:18px 0 0}li{margin-bottom:12px;padding-inline-start:6px}li::marker{color:var(--orange);font-weight:600}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px}ol{padding-inline-start:26px;margin:18px 0 0}li{margin-bottom:12px;padding-inline-start:6px}.ub{margin-top:36px}code{display:block;background:#14213d;color:#fff;padding:12px 16px;border-radius:12px;margin-top:8px;font-size:15px;overflow-x:auto;text-align:left}li::marker{color:var(--orange);font-weight:600}
 details{border-bottom:2px solid #e2e6ef;padding:4px 0}summary{cursor:pointer;font-weight:600;padding:12px 0}details p{padding-bottom:16px}
 .end{background:var(--orange);color:#fff;text-align:center}.end .get{margin-top:26px}.end .btn.soon{background:#a63c18}
 footer{background:#14213d;color:#d6def5;padding:26px max(5vw,16px);font-size:15px;text-align:center}footer p{margin:auto}
@@ -56,7 +56,7 @@ footer{background:#14213d;color:#d6def5;padding:26px max(5vw,16px);font-size:15p
     <h1>عيلة مصرية عايشة فوق شريط المهام</h1>
     <p>كلود وكلودة وعيالهم بيتمشوا على شاشتك، بيزرعوا أرضهم على النيل، وبيقوموا يجيبولك الملف اللي بتدوّر عليه.</p>
     <div class="get" id="get"></div>
-    <p class="note" id="ver">مجاني، لويندوز 10 و11</p>
+    <p class="note" id="ver">مجاني</p>
   </div>
   <div class="desk"><div class="land" role="img" aria-label="مزرعة على النيل فيها حيوانات وزرع ومراكب شراعية"></div><div class="grass"></div>
     <img class="fam" src="img/family.png" width="1040" height="150" alt="العيلة واقفة جنب بيتها فوق شريط المهام">
@@ -89,16 +89,22 @@ footer{background:#14213d;color:#d6def5;padding:26px max(5vw,16px);font-size:15p
 <section class="band dream"><h2>ولما ينام، بيحلم</h2><p>استنى عليه لما ينام وشوف بيحلم بإيه.</p><img src="img/dreams.png" width="1500" height="600" loading="lazy" alt="فقاعات أحلام مختلفة: منطاد وتوك توك وصيد سمك ومركب"></section>
 
 <section class="band" id="how"><div class="in how">
-  <div><h2>التركيب في دقيقة</h2><ol>
+  <div><h2>التركيب على ويندوز</h2><ol>
     <li>نزّل الملف وافتحه.</li>
     <li>ويندوز ممكن يقولك «Windows protected your PC» عشان البرنامج لسه مش متسجل بشهادة. لو نزّلته من الصفحة دي، دوس «More info» وبعدها «Run anyway».</li>
     <li>دوس «سطّب»، وكلود هيسألك تحب يناديك إيه.</li>
+  </ol>
+  <h2 class="ub">وعلى أوبونتو</h2><ol>
+    <li>نزّل الملف <span dir="ltr">claude-pet.deb</span>.</li>
+    <li>افتح الـ Terminal في فولدر التنزيلات واكتب:<code dir="ltr">sudo apt install ./claude-pet.deb</code></li>
+    <li>افتح «Claude Pet» من قايمة البرامج. دي أول نسخة على لينكس، فممكن تلاقي حاجات لسه مش مظبوطة.</li>
   </ol></div>
   <div><h2>أسئلة بتتسأل</h2>
-    <details open><summary>بيحدّث نفسه؟</summary><p>أيوه. بينزّل النسخة الجديدة لوحده ويركّبها لما تقفله وتفتحه، وعيلتك وإعداداتك بتفضل زي ما هي. وتقدر تقفل ده من الظبط.</p></details>
+    <details open><summary>بيحدّث نفسه؟</summary><p>أيوه. بينزّل النسخة الجديدة لوحده ويركّبها لما تقفله وتفتحه، وعيلتك وإعداداتك بتفضل زي ما هي. وتقدر تقفل ده من الظبط. على أوبونتو نزّل الملف الجديد من هنا وسطّبه فوق القديم.</p></details>
     <details><summary>بياناتي بتروح فين؟</summary><p>كل حاجة محفوظة على جهازك. اللي بيطلع بره هو اللي إنت بتطلبه: رسايلك لصحابك، وكلامك مع كلود لو مشغّل الردود الذكية، والطقس لو كتبت مدينتك. وبيسأل الصفحة دي عن النسخ الجديدة من غير ما يبعت حاجة عنك.</p></details>
     <details><summary>عندي النسخة 1.8 أو أقدم</summary><p>نزّل من هنا مرة واحدة وسطّب فوقها، ومن بعدها هيحدّث نفسه. مفيش حاجة هتضيع.</p></details>
-    <details><summary>أمسحه إزاي؟</summary><p>من «Apps» في إعدادات ويندوز زي أي برنامج، وهيسألك تمسح بياناتك معاه ولا تسيبها.</p></details>
+    <details><summary>برنامج الحماية منعه؟</summary><p>البرنامج لسه مش متسجل بشهادة، فبعض برامج الحماية بتشك فيه. متقفلش الحماية عشانه. ولو الجهاز بتاع الشغل اسأل الـ IT الأول.</p></details>
+    <details><summary>أمسحه إزاي؟</summary><p>على ويندوز من «Apps» في الإعدادات، وهيسألك تمسح بياناتك معاه ولا تسيبها. وعلى أوبونتو: <span dir="ltr">sudo apt remove claude-pet</span></p></details>
   </div>
 </div></section>
 </main>
@@ -113,7 +119,7 @@ const icon={win:'<path d="M2 5.2 13 3.7v11.6H2zM14.4 3.5 30 1.3v14H14.4zM2 16.7h
  tux:'<circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="5" cy="16" r="3.6"/><circle cx="21.5" cy="6" r="3.6"/><circle cx="21.5" cy="26" r="3.6"/>',
  mac:'<path d="M5 5h22a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H19v3h4v3H9v-3h4v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm1 3v12h20V8z"/>'};
 const btn=(i,name,sub,href,main)=>`<${href?`a href="${href}"`:'span'} class="btn${main?' main':''}${href?'':' soon'}"><svg viewBox="0 0 32 32" aria-hidden="true">${icon[i]}</svg><b>${name}</b><small>${sub}</small></${href?'a':'span'}>`;
-function show(l){ const h=btn('win','تحميل لويندوز','ويندوز 10 و11',base+'ClaudePet-Setup.exe',true)+(l&&l.linux===true?btn('tux','تحميل للينكس','أوبونتو 24.04 لحد 25.10',base+'claude-pet.deb'):btn('tux','لينكس','أوبونتو، قريبًا'))+btn('mac','ماك','قريبًا'); for(const id of ['get','get2']) document.getElementById(id).innerHTML=h; }
+function show(l){ const h=btn('win','تحميل لويندوز','ويندوز 10 و11',base+'ClaudePet-Setup.exe',true)+(l&&l.linux===true?btn('tux','تحميل للينكس','أوبونتو 24.04 لحد 25.10، نسخة تجريبية',base+'claude-pet.deb'):btn('tux','لينكس','أوبونتو، قريبًا'))+btn('mac','ماك','قريبًا'); for(const id of ['get','get2']) document.getElementById(id).innerHTML=h; }
 show(null);
 fetch('latest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(l=>{ if(!l||!/^[\d.]+$/.test(l.version)) return; show(l); const d=new Date(l.date); document.getElementById('ver').textContent=`مجاني. آخر نسخة ${l.version}`+(isNaN(d)?'':` بتاريخ ${d.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})}`)+(l.size>0?`، حجمها ${(l.size/1048576).toFixed(1)} ميجا`:''); }).catch(()=>{});
 const tick=()=>document.getElementById('now').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); tick(); setInterval(tick,20000);
