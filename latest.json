@@ -1,7 +1,7 @@
 {
- "version": "2.0.15",
- "sha256": "6d1c74edb0866082ff2517acf7521a7e10478051b5afce625bf98142c3b6f0ea",
- "size": 4089344,
- "date": "2027-01-01T15:53:32.415Z",
+ "version": "2.0.16",
+ "sha256": "eef35e2e396e4cd55fcd6e20e6ece39c76725de46b38bd0daeeaf0c5d3227087",
+ "size": 4103168,
+ "date": "2027-01-01T15:57:56.337Z",
  "linux": true
 }
