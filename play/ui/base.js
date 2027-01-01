@@ -1,5 +1,5 @@
 // Small things everybody needs: words, pictures, and putting html on the page without losing what is there.
-import WORDS from './phrases.js?v=2.0.19';
+import WORDS from './phrases.js?v=2.0.20';
 const mem = {}, store = { get(k) { try { return localStorage.getItem('play.' + k) ?? mem[k] ?? null; } catch { return mem[k] ?? null; } }, set(k, v) { mem[k] = v; try { localStorage.setItem('play.' + k, v); } catch { } }, drop(k) { delete mem[k]; try { localStorage.removeItem('play.' + k); } catch { } } };
 export { store };
 export const me = { get name() { return store.get('name') ?? ''; }, get girl() { return store.get('girl') === '1'; } };
@@ -24,11 +24,11 @@ export const sits = (p, mood) => { const f = p.face ?? (p.girl ? 3 : 2); return 
 export function patch(el, html) { const t = document.createElement('template'); t.innerHTML = html; same(el, t.content); }
 const key = n => n.nodeType === 1 ? n.getAttribute('data-k') : null;
 function same(old, now) {
-  const keyed = new Map(); for (const c of old.childNodes) { const k = key(c); if (k) keyed.set(k, c); } let at = old.firstChild;
+  const keyed = new Map(); for (const c of old.childNodes) { const k = key(c); if (k) keyed.set(k, c); } const stay = new Set([...now.childNodes].map(key)); for (const [k, c] of keyed) if (!stay.has(k)) { c.remove(); keyed.delete(k); } let at = old.firstChild;      // who left goes first, so nobody else has to move
   for (const n of [...now.childNodes]) {
     const k = key(n); let o = k ? keyed.get(k) : at; while (!k && o && key(o)) o = o.nextSibling;
     if (!o || o.nodeType !== n.nodeType || o.nodeName !== n.nodeName || key(o) !== k) { const add = document.importNode(n, true); old.insertBefore(add, at); continue; }
-    if (o !== at) old.insertBefore(o, at); else at = at.nextSibling; if (k) keyed.delete(k);
+    if (o !== at) { old.insertBefore(o, at); for (const m of o.getAnimations?.() ?? []) try { m.finish(); } catch { } } else at = at.nextSibling; if (k) keyed.delete(k);
     if (o.nodeType !== 1) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; continue; } for (const a of [...o.attributes]) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name); for (const a of n.attributes) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); if (o.nodeName !== 'INPUT') same(o, n);
   }
   while (at) { const x = at.nextSibling; at.remove(); at = x; }
