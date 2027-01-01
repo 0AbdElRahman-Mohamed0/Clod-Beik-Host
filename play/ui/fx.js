@@ -1,5 +1,5 @@
 // What moves on a table: a tile that flies from the hand and knocks, the eye that follows the line, a tile under the finger, and paper in the air for the winner.
-import { stone, knock, beep } from './base.js?v=2.1.21'; import { A, B, fits } from '../rules/domino.js?v=2.1.21';
+import { stone, knock, beep } from './base.js?v=2.1.22'; import { A, B, fits } from '../rules/domino.js?v=2.1.22';
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches, mid = r => [r.left + r.width / 2, r.top + r.height / 2]; let view = 0, from = null, air = null;
 const upright = (t, w) => { const d = document.createElement('div'); d.className = 'fly'; d.style.width = w + 'px'; d.innerHTML = `<svg viewBox="-.05 -.04 1.12 2.14">${stone(A[t], B[t], true)}</svg>`; document.body.append(d); return d; };
 

@@ -1,5 +1,5 @@
 // X and O: three rounds win, at most nine are played.
-import { int } from './table.js?v=2.1.21';
+import { int } from './table.js?v=2.1.22';
 export const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 const won = b => LINES.findIndex(([x, y, z]) => b[x] && b[x] === b[y] && b[y] === b[z]), full = b => b.every(Boolean);
 const value = (b, who, deep) => { if (won(b) >= 0) return deep - 20; if (full(b)) return 0; let best = -99; for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = who; best = Math.max(best, -value(b, 3 - who, deep + 1)); b[i] = 0; } return best; };

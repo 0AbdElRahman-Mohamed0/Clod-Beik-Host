@@ -1,4 +1,4 @@
 // The computer thinks here, away from the page, so nothing stutters.
-import domino from '../rules/domino.js?v=2.1.21'; import estimation from '../rules/estimation.js?v=2.1.21'; import xo from '../rules/xo.js?v=2.1.21'; import seega from '../rules/seega.js?v=2.1.21'; import bingo from '../rules/bingo.js?v=2.1.21'; import bus from '../rules/bus.js?v=2.1.21'; import chess from '../rules/chess.js?v=2.1.21';
+import domino from '../rules/domino.js?v=2.1.22'; import estimation from '../rules/estimation.js?v=2.1.22'; import xo from '../rules/xo.js?v=2.1.22'; import seega from '../rules/seega.js?v=2.1.22'; import bingo from '../rules/bingo.js?v=2.1.22'; import bus from '../rules/bus.js?v=2.1.22'; import chess from '../rules/chess.js?v=2.1.22';
 const all = { domino, estimation, xo, seega, bingo, bus, chess };
 onmessage = e => { const { n, id, view, seat, level } = e.data; let a = null; try { a = all[id].bot(view, seat, Math.random, level); } catch { } postMessage({ n, a }); };
