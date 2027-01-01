@@ -1,5 +1,5 @@
 // Dominoes, as in the program: two with a pile to 101, or four in two teams to 250.
-import { shuffle, int } from './table.js';
+import { shuffle, int } from './table.js?v=2.0.19';
 export const A = [], B = [], DOTS = [], HAS = [0, 0, 0, 0, 0, 0, 0];
 for (let sum = 0; sum <= 12; sum++) for (let a = 0; a <= 6; a++) { const b = sum - a; if (b < a || b > 6) continue; const i = A.length; A.push(a); B.push(b); DOTS.push(sum); HAS[a] |= 1 << i; HAS[b] |= 1 << i; }
 const TWINS = A.reduce((m, a, i) => a === B[i] ? m | 1 << i : m, 0), bits = m => { let n = 0; for (; m; m &= m - 1) n++; return n; }, mask = l => l.reduce((m, t) => m | 1 << t, 0), sum = l => l.reduce((n, t) => n + DOTS[t], 0), SIX = 27;
