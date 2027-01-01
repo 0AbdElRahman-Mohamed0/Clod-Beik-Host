@@ -2,9 +2,9 @@
 import { shuffle, int } from './table.js';
 export const A = [], B = [], DOTS = [], HAS = [0, 0, 0, 0, 0, 0, 0];
 for (let sum = 0; sum <= 12; sum++) for (let a = 0; a <= 6; a++) { const b = sum - a; if (b < a || b > 6) continue; const i = A.length; A.push(a); B.push(b); DOTS.push(sum); HAS[a] |= 1 << i; HAS[b] |= 1 << i; }
-const bits = m => { let n = 0; for (; m; m &= m - 1) n++; return n; }, mask = l => l.reduce((m, t) => m | 1 << t, 0), sum = l => l.reduce((n, t) => n + DOTS[t], 0), SIX = 27;
+const TWINS = A.reduce((m, a, i) => a === B[i] ? m | 1 << i : m, 0), bits = m => { let n = 0; for (; m; m &= m - 1) n++; return n; }, mask = l => l.reduce((m, t) => m | 1 << t, 0), sum = l => l.reduce((n, t) => n + DOTS[t], 0), SIX = 27;
 const sumOf = m => { let n = 0; for (; m; m &= m - 1) n += DOTS[31 - Math.clz32(m & -m)]; return n; };
-const alike = h => { const m = mask(h); for (let n = 0; n < 7; n++) if (bits(m & HAS[n]) >= 6) return n; return -1; };      // six with one number in one hand: dealt again
+const alike = h => { const m = mask(h); for (let n = 0; n < 7; n++) if (bits(m & HAS[n]) >= 6) return n; return bits(m & TWINS) >= 6 ? 7 : -1; };      // six with one number, or six doubles (7), in one hand: dealt again
 export const fits = (t, side, L, R, must) => must >= 0 ? t === must && side === 1 : L < 0 ? side === 1 : A[t] === (side ? R : L) || B[t] === (side ? R : L);
 export const canMove = (h, L, R, must) => h.some(t => fits(t, 0, L, R, must) || fits(t, 1, L, R, must));
 
@@ -12,7 +12,7 @@ function deal(s, c) {
   const two = s.n === 2; s.round++; s.phase = 'play'; s.line = []; s.L = s.R = s.must = -1; s.first = 0; s.winner = -1; s.gain = 0; s.blocked = false; s.passed = 0; s.note = null; s.last = null; s.ready = []; s.until = 0;
   for (let good = false; !good;) {
     const d = shuffle([...Array(28).keys()], c.rnd); s.hands = Array.from({ length: s.n }, (_, p) => d.slice(p * 7, p * 7 + 7).sort((a, b) => a - b)); s.bone = d.slice(s.n * 7);
-    good = true; s.hands.forEach((h, p) => { const n = alike(h); if (n >= 0) { good = false; s.note = { void: p, n, k: bits(mask(h) & HAS[n]) }; } });
+    good = true; s.hands.forEach((h, p) => { const n = alike(h); if (n >= 0) { good = false; s.note = { void: p, n, k: bits(mask(h) & (n === 7 ? TWINS : HAS[n])) }; } });
   }
   s.know = s.hands.map(() => [[7, 0]]);
   if (s.starter >= 0) { s.turn = s.starter; return; }
