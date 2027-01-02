@@ -1,11 +1,11 @@
 // The rooms: who is in which one, and the table they play on. It runs in the page of the one who made the room, and sends everybody only what they may see.
 // No accounts and nothing about the people is kept: a name they type, and a room that disappears by itself.
-import { Table, int } from './table.js?v=2.1.23';
-import domino from './domino.js?v=2.1.23'; import estimation from './estimation.js?v=2.1.23'; import xo from './xo.js?v=2.1.23'; import seega from './seega.js?v=2.1.23'; import bingo from './bingo.js?v=2.1.23'; import bus from './bus.js?v=2.1.23'; import chess from './chess.js?v=2.1.23';
-export const GAMES = { domino, estimation, xo, seega, bingo, bus, chess };
+import { Table, int } from './table.js?v=2.2.24';
+import domino from './domino.js?v=2.2.24'; import estimation from './estimation.js?v=2.2.24'; import xo from './xo.js?v=2.2.24'; import seega from './seega.js?v=2.2.24'; import bingo from './bingo.js?v=2.2.24'; import bus from './bus.js?v=2.2.24'; import chess from './chess.js?v=2.2.24'; import tawla from './tawla.js?v=2.2.24';
+export const GAMES = { domino, estimation, xo, seega, bingo, bus, chess, tawla };
 const LETTERS = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', EMOS = 12, MOST = 400, IDLE = 20 * 60e3, GONE = 5 * 60e3, CLAIM = 60e3;
 export const tidy = s => String(s ?? '').normalize('NFC').replace(/[^\p{L}\p{N} _.'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
-const cleanOpts = (id, o) => { const r = {}; if (id === 'estimation' && [5, 10, 18].includes(o?.rounds)) r.rounds = o.rounds; return r; };
+const cleanOpts = (id, o) => { const r = {}; if (id === 'estimation' && [5, 10, 18].includes(o?.rounds)) r.rounds = o.rounds; if (id === 'tawla') { r.kind = int(o?.kind, 0, 2) ? o.kind : 0; r.goal = tawla.GOALS.includes(o?.goal) ? o.goal : 5; } return r; };
 
 export class Rooms {
   constructor(env) { this.env = { now: () => Date.now(), rnd: () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32, save() { }, drop() { }, ...env }; this.rooms = new Map(); this.socks = new Map(); }

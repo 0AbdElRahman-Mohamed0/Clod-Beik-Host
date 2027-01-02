@@ -1,5 +1,5 @@
 // What moves on a table: a tile that flies from the hand and knocks, the eye that follows the line, a tile under the finger, and paper in the air for the winner.
-import { stone, knock, beep } from './base.js?v=2.1.23'; import { A, B, fits } from '../rules/domino.js?v=2.1.23';
+import { stone, knock, beep } from './base.js?v=2.2.24'; import { A, B, fits } from '../rules/domino.js?v=2.2.24';
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches, mid = r => [r.left + r.width / 2, r.top + r.height / 2]; let view = 0, from = null, air = null;
 const upright = (t, w) => { const d = document.createElement('div'); d.className = 'fly'; d.style.width = w + 'px'; d.innerHTML = `<svg viewBox="-.05 -.04 1.12 2.14">${stone(A[t], B[t], true)}</svg>`; document.body.append(d); return d; };
 
@@ -18,9 +18,13 @@ export function after(app, game, x, w) {
   const key = air, end = () => { d.remove(); if (air === key) air = null; g.style.opacity = ''; }; a.onfinish = () => { end(); knock(); }; a.oncancel = end; setTimeout(end, 900);
 }
 function others(app, game, x) {                                                  // the same knock on the other tables, and a piece that glides from its square to the new one
-  const { v, ui } = x, sig = game === 'bingo' ? v.hit.length : game === 'xo' ? v.b.join('') : game === 'estimation' ? v.table.join() : game === 'bus' ? '' : JSON.stringify(v.last) + v.b.join(''); const was = ui.sig; ui.sig = sig; if (was === undefined || was === sig) return;
+  if (game === 'tawla') return tawla(app, x); const { v, ui } = x, sig = game === 'bingo' ? v.hit.length : game === 'xo' ? v.b.join('') : game === 'estimation' ? v.table.join() : game === 'bus' ? '' : JSON.stringify(v.last) + v.b.join(''); const was = ui.sig; ui.sig = sig; if (was === undefined || was === sig) return;
   if (game === 'chess' && v.last) { const [a, b] = v.last, q = s => app.querySelector(`[data-s="${s}"]`), m = q(b)?.querySelector('.man'); if (m && !calm()) { const r = q(a).getBoundingClientRect(), t = q(b).getBoundingClientRect(); q(b).style.zIndex = 5; m.animate([{ transform: `translate(${r.left - t.left}px,${r.top - t.top}px) scale(1)` }, { transform: `translate(${(r.left - t.left) / 2}px,${(r.top - t.top) / 2}px) scale(1.12)`, offset: .5 }, { transform: 'none' }], { duration: 260, easing: 'ease-in-out' }); } setTimeout(() => knock(.8), calm() ? 0 : 230); return; }
   if (game === 'seega') return knock(.7); if (game === 'estimation') return v.table.some(c => c >= 0) ? knock(.35) : undefined; beep('click');
+}
+function tawla(app, x) {                                                        // the dice rattle, and a man glides to where he goes
+  const { v, ui } = x, sig = v.game + '.' + v.rolls + '.' + v.moved, was = ui.sig; ui.sig = sig; if (was === undefined || was === sig) return; const [g, r] = was.split('.').map(Number); if (v.game !== g) return; if (v.rolls !== r) { for (let i = 0; i < 5; i++) setTimeout(() => knock(.25 + Math.random() * .2), i * 75 + Math.random() * 30); return; }
+  const m = app.querySelector('.tawla [data-dx]'); if (!v.last || !m) return knock(.4); if (calm()) return knock(.8); const dx = +m.dataset.dx, dy = +m.dataset.dy; m.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx / 2}px,${dy / 2}px) scale(1.1)`, offset: .5 }, { transform: 'none' }], { duration: 300, easing: 'ease-in-out' }); setTimeout(() => { knock(.9); if (v.last.hit) setTimeout(() => knock(.7), 90); }, 260);
 }
 function slide(line, at) {                                                      // the line grew: the eye moves, it does not jump
   const to = line.getAttribute('viewBox'); if (!at || at === to || calm()) return; const a = at.split(' ').map(Number), b = to.split(' ').map(Number), t0 = performance.now(); const go = t => { const u = Math.min(1, (t - t0) / 320), e = 1 - (1 - u) ** 3; line.setAttribute('viewBox', u < 1 ? a.map((p, i) => (p + (b[i] - p) * e).toFixed(3)).join(' ') : to); if (u < 1) view = requestAnimationFrame(go); }; line.setAttribute('viewBox', at); view = requestAnimationFrame(go);

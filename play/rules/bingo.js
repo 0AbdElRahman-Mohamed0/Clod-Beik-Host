@@ -1,5 +1,5 @@
 // Bingo from the back benches: a square with 1 to 25 each, everybody calls a number in turn, five full lines win. The diagonals count too.
-import { shuffle, int } from './table.js?v=2.1.23';
+import { shuffle, int } from './table.js?v=2.2.24';
 export const cell = (l, i) => l < 5 ? l * 5 + i : l < 10 ? i * 5 + l - 5 : l === 10 ? i * 6 : 4 + i * 4;
 const inLine = (card, hit, l) => { let n = 0; for (let i = 0; i < 5; i++) if (hit.includes(card[cell(l, i)])) n++; return n; };
 export const lines = (card, hit) => { const r = []; for (let l = 0; l < 12; l++) if (inLine(card, hit, l) === 5) r.push(l); return r; };

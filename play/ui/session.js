@@ -1,11 +1,11 @@
 // One game that is going on: here on this device, or on the server with friends. The page sees both the same way.
-import { Table } from '../rules/table.js?v=2.1.23'; import { Rooms } from '../rules/rooms.js?v=2.1.23'; import { store, me } from './base.js?v=2.1.23'; import * as X from './box.js?v=2.1.23';
-import domino from '../rules/domino.js?v=2.1.23'; import estimation from '../rules/estimation.js?v=2.1.23'; import xo from '../rules/xo.js?v=2.1.23'; import seega from '../rules/seega.js?v=2.1.23'; import bingo from '../rules/bingo.js?v=2.1.23'; import bus from '../rules/bus.js?v=2.1.23'; import chess from '../rules/chess.js?v=2.1.23';
-export const RULES = { domino, estimation, xo, seega, bingo, bus, chess }; export const alive = X.alive;
+import { Table } from '../rules/table.js?v=2.2.24'; import { Rooms } from '../rules/rooms.js?v=2.2.24'; import { store, me } from './base.js?v=2.2.24'; import * as X from './box.js?v=2.2.24';
+import domino from '../rules/domino.js?v=2.2.24'; import estimation from '../rules/estimation.js?v=2.2.24'; import xo from '../rules/xo.js?v=2.2.24'; import seega from '../rules/seega.js?v=2.2.24'; import bingo from '../rules/bingo.js?v=2.2.24'; import bus from '../rules/bus.js?v=2.2.24'; import chess from '../rules/chess.js?v=2.2.24'; import tawla from '../rules/tawla.js?v=2.2.24';
+export const RULES = { domino, estimation, xo, seega, bingo, bus, chess, tawla }; export const alive = X.alive;
 
 let brain, asked = 0; const waiting = new Map();
 function think(view, seat, rnd, level, rules) {
-  if (!brain && brain !== null) try { brain = new Worker(new URL('./brain.js?v=2.1.23', import.meta.url), { type: 'module' }); brain.onmessage = e => { waiting.get(e.data.n)?.(e.data.a); waiting.delete(e.data.n); }; brain.onerror = () => { brain = null; for (const f of waiting.values()) f(null); waiting.clear(); }; } catch { brain = null; }
+  if (!brain && brain !== null) try { brain = new Worker(new URL('./brain.js?v=2.2.24', import.meta.url), { type: 'module' }); brain.onmessage = e => { waiting.get(e.data.n)?.(e.data.a); waiting.delete(e.data.n); }; brain.onerror = () => { brain = null; for (const f of waiting.values()) f(null); waiting.clear(); }; } catch { brain = null; }
   if (!brain) return rules.bot(view, seat, rnd, level); return new Promise(ok => { const n = ++asked; waiting.set(n, ok); brain.postMessage({ n, id: rules.id, view, seat, level }); });
 }
 const BOTS = [{ name: 'كلود', face: 0 }, { name: 'كلودة', girl: true, face: 1 }, { name: 'زيزو', face: 4 }];
@@ -14,7 +14,7 @@ export class Here {                                                             
   constructor(game, o, changed) {
     this.game = game; this.o = o; this.rules = RULES[game]; this.hot = o.mode === 'two'; this.changed = changed; const mine = { kind: 'net', away: 0, name: me.name || 'إنت', girl: me.girl };
     this.seats = [mine, ...(this.hot ? [{ kind: 'net', away: 0, name: 'التاني', face: 4 }] : BOTS.slice(0, o.n - 1).map(b => ({ ...b, kind: 'bot', away: 0 })))]; if (o.n === 4 && game === 'domino') this.seats = [this.seats[0], this.seats[1], this.seats[2], this.seats[3]];
-    this.table = new Table(this.rules, this.seats, { level: o.level, rounds: o.rounds }, { rnd: Math.random, now: () => Date.now(), changed: () => { this.keep(); changed(); }, think, trouble: e => console.error(e) });
+    this.table = new Table(this.rules, this.seats, { level: o.level, rounds: o.rounds, kind: o.kind, goal: o.goal }, { rnd: Math.random, now: () => Date.now(), changed: () => { this.keep(); changed(); }, think, trouble: e => console.error(e) });
   }
   static saved(game) { try { const x = JSON.parse(store.get('kept.' + game)); return x?.s && Date.now() - x.at < 864e5 * 3 ? x : null; } catch { return null; } }
   start(s) { if (s) { this.table.s = s; this.table.changed(); } else this.table.start(); return this; }
