@@ -1,6 +1,6 @@
 // How each table looks. draw(x) gives the html of the middle and the bottom: x = { v: what I may see, me, seats, over, hot, ui: what only this page remembers }.
-import { act, esc, stone, sits, word, list, sex } from './base.js?v=2.2.25';
-import { A, B, fits, canMove } from '../rules/domino.js?v=2.2.25'; import { may } from '../rules/estimation.js?v=2.2.25'; import { LINES } from '../rules/xo.js?v=2.2.25'; import { near, catches } from '../rules/seega.js?v=2.2.25'; import { lines, cell } from '../rules/bingo.js?v=2.2.25'; import { spot, ways, bare } from '../rules/tawla.js?v=2.2.25';
+import { act, esc, stone, sits, word, list, sex } from './base.js?v=2.2.26';
+import { A, B, fits, canMove } from '../rules/domino.js?v=2.2.26'; import { may } from '../rules/estimation.js?v=2.2.26'; import { LINES } from '../rules/xo.js?v=2.2.26'; import { near, catches } from '../rules/seega.js?v=2.2.26'; import { lines, cell } from '../rules/bingo.js?v=2.2.26'; import { spot, ways, bare } from '../rules/tawla.js?v=2.2.26';
 const name = (x, p) => p === x.me && !x.hot ? 'إنت' : esc(x.seats[p]?.name), girl = (x, p) => !!x.seats[p]?.girl, he = (x, p, m, f) => girl(x, p) ? f : m; const btn = (s, a, c = '') => `<button class="b ${c}" ${a}>${s}</button>`, ui = s => `data-c="${s}"`;
 export const port = (s, mood) => `<span class="port">${sits(s, mood)}</span>`; const pieces = n => n === 1 ? 'قطعة واحدة' : n === 2 ? 'قطعتين' : n + ' قطع';
 const next = x => x.v.ready?.includes(x.me) ? `<p class="soft">مستنيين الباقي...</p>` : btn(x.v.phase === 'over' ? 'تمام' : x.v.pin ? 'الدور اللي بعده' : 'الجولة اللي بعدها', act(x.hot ? { next: 1, both: 1 } : { next: 1 }), 'main');

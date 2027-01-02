@@ -1,7 +1,7 @@
 // "Bus Complete": a letter, six boxes, whoever fills them all first shouts and the others have ten seconds left. Three rounds.
 // A word that is not in the list is left to your conscience: its owner, or more than half of the other people, can take it out.
-import { int } from './table.js?v=2.2.25';
-import WORDS from './words.js?v=2.2.25';
+import { int } from './table.js?v=2.2.26';
+import WORDS from './words.js?v=2.2.26';
 export const CATS = 6, ROUNDS = 3, SECONDS = 90, GRACE = 10;
 export const norm = s => String(s ?? '').trim().replace(/[\u064B-\u0652\u0640\u0621]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0629/g, '\u0647').replace(/[\u0649\u0626]/g, '\u064A').replace(/\u0624/g, '\u0648').replace(/ +/g, ' ');
 const bare = n => n.length > 3 && n.startsWith('\u0627\u0644') ? n.slice(2) : n, same = (a, b) => a !== '' && b !== '' && bare(norm(a)) === bare(norm(b));

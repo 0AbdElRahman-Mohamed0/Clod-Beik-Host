@@ -1,6 +1,6 @@
 // Chess: the whole rules, and the computer that plays. Squares 0 = a1 .. 63 = h8. A piece = type + 8 for black: 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king.
 // Castling rights: 1 white short, 2 white long, 4 black short, 8 black long.
-import { int } from './table.js?v=2.2.25';
+import { int } from './table.js?v=2.2.26';
 const N = [], K = [], RAY = []; for (let s = 0; s < 64; s++) { const x = s & 7, y = s >> 3, on = (a, b) => a >= 0 && a < 8 && b >= 0 && b < 8; N[s] = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].filter(([a, b]) => on(x + a, y + b)).map(([a, b]) => s + a + b * 8); K[s] = []; RAY[s] = [[0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [1, -1], [-1, -1], [-1, 1]].map(([a, b]) => { const l = []; for (let i = 1; on(x + a * i, y + b * i); i++) l.push(s + (a + b * 8) * i); if (l.length) K[s].push(l[0]); return l; }); }
 const LOSE = Array(64).fill(0); LOSE[4] = 3; LOSE[0] = 2; LOSE[7] = 1; LOSE[60] = 12; LOSE[56] = 8; LOSE[63] = 4;
 export const start = () => { const back = [4, 2, 3, 5, 6, 3, 2, 4], b = Array(64).fill(0); for (let i = 0; i < 8; i++) { b[i] = back[i]; b[8 + i] = 1; b[48 + i] = 9; b[56 + i] = back[i] + 8; } return { b, side: 0, castle: 15, ep: -1, half: 0 }; };

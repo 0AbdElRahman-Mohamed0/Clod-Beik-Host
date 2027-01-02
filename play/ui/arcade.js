@@ -1,5 +1,5 @@
 // The eight small games, as in the program: 640 by 400, 32 steps in a second, five lives and the best score.
-import { word, list, some, beep, store, sex } from './base.js?v=2.2.25';
+import { word, list, some, beep, store, sex } from './base.js?v=2.2.26';
 const W = 640, H = 400, FPS = 32, rnd = (a, b) => b === undefined ? Math.floor(Math.random() * a) : a + Math.floor(Math.random() * (b - a)), lim = (x, a, b) => Math.max(a, Math.min(b, x)), hex = (n, a = 1) => `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`, LIGHTS = ['#ff4b4b', '#ffb02e', '#3ad06f', '#35a7ff', '#ff78d2'];
 const img = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = s; }); let atlas, where, g;
 async function load(id) { const [a, w, bg] = await Promise.all([atlas ?? img('art/art.webp'), where ?? fetch('art/art.json').then(r => r.json()), img(`art/bg-${id}.webp`), document.fonts.load('600 15px "Readex Pro"').catch(() => { })]); atlas = a; where = w; return bg; }
