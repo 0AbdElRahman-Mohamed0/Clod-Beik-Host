@@ -1,11 +1,11 @@
 // One game that is going on: here on this device, or on the server with friends. The page sees both the same way.
-import { Table } from '../rules/table.js?v=2.1.22'; import { Rooms } from '../rules/rooms.js?v=2.1.22'; import { store, me } from './base.js?v=2.1.22'; import * as X from './box.js?v=2.1.22';
-import domino from '../rules/domino.js?v=2.1.22'; import estimation from '../rules/estimation.js?v=2.1.22'; import xo from '../rules/xo.js?v=2.1.22'; import seega from '../rules/seega.js?v=2.1.22'; import bingo from '../rules/bingo.js?v=2.1.22'; import bus from '../rules/bus.js?v=2.1.22'; import chess from '../rules/chess.js?v=2.1.22';
+import { Table } from '../rules/table.js?v=2.1.23'; import { Rooms } from '../rules/rooms.js?v=2.1.23'; import { store, me } from './base.js?v=2.1.23'; import * as X from './box.js?v=2.1.23';
+import domino from '../rules/domino.js?v=2.1.23'; import estimation from '../rules/estimation.js?v=2.1.23'; import xo from '../rules/xo.js?v=2.1.23'; import seega from '../rules/seega.js?v=2.1.23'; import bingo from '../rules/bingo.js?v=2.1.23'; import bus from '../rules/bus.js?v=2.1.23'; import chess from '../rules/chess.js?v=2.1.23';
 export const RULES = { domino, estimation, xo, seega, bingo, bus, chess }; export const alive = X.alive;
 
 let brain, asked = 0; const waiting = new Map();
 function think(view, seat, rnd, level, rules) {
-  if (!brain && brain !== null) try { brain = new Worker(new URL('./brain.js?v=2.1.22', import.meta.url), { type: 'module' }); brain.onmessage = e => { waiting.get(e.data.n)?.(e.data.a); waiting.delete(e.data.n); }; brain.onerror = () => { brain = null; for (const f of waiting.values()) f(null); waiting.clear(); }; } catch { brain = null; }
+  if (!brain && brain !== null) try { brain = new Worker(new URL('./brain.js?v=2.1.23', import.meta.url), { type: 'module' }); brain.onmessage = e => { waiting.get(e.data.n)?.(e.data.a); waiting.delete(e.data.n); }; brain.onerror = () => { brain = null; for (const f of waiting.values()) f(null); waiting.clear(); }; } catch { brain = null; }
   if (!brain) return rules.bot(view, seat, rnd, level); return new Promise(ok => { const n = ++asked; waiting.set(n, ok); brain.postMessage({ n, id: rules.id, view, seat, level }); });
 }
 const BOTS = [{ name: 'كلود', face: 0 }, { name: 'كلودة', girl: true, face: 1 }, { name: 'زيزو', face: 4 }];
