@@ -1,5 +1,5 @@
 // Seega: five by five holes, twelve stones each, two put down at a time; a stone caught between two of the other side is taken. The middle is safe.
-import { int } from './table.js?v=2.2.24';
+import { int } from './table.js?v=2.2.25';
 const WAY = [[1, 0], [-1, 0], [0, 1], [0, -1]], next = (i, d) => { const x = i % 5 + WAY[d][0], y = (i / 5 | 0) + WAY[d][1]; return x < 0 || y < 0 || x > 4 || y > 4 ? -1 : y * 5 + x; };
 const count = (b, who) => b.filter(x => x === who).length;
 const taken = (b, at) => { const l = [], me = b[at]; for (let d = 0; d < 4; d++) { const o = next(at, d); if (o < 0 || o === 12 || b[o] !== 3 - me) continue; const f = next(o, d); if (f >= 0 && b[f] === me) l.push(o); } return l; };

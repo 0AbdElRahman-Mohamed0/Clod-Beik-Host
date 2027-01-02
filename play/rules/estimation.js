@@ -1,5 +1,5 @@
 // Estimation for four, as in the program. A card = suit * 13 + rank; suits: clubs, diamonds, hearts, spades, 4 = no trump; rank 12 = the ace.
-import { shuffle, int } from './table.js?v=2.2.24';
+import { shuffle, int } from './table.js?v=2.2.25';
 const PLACE = [0, 1, 3, 2], order = (a, b) => PLACE[(b / 13) | 0] - PLACE[(a / 13) | 0] || b % 13 - a % 13, suit = c => (c / 13) | 0;
 const beats = (s, n, t) => s.caller < 0 ? n >= 4 : n > s.callN || n === s.callN && t > s.trump, four = x => [x, x, x, x];
 export const may = (hand, table, lead, me, c) => hand.includes(c) && (lead === me || table[lead] < 0 || suit(c) === suit(table[lead]) || !hand.some(x => suit(x) === suit(table[lead])));
