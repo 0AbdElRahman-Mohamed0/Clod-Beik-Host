@@ -1,6 +1,6 @@
 // Tawla, three games on one board. 0 the usual one: a man alone is hit and comes in again. 1 mahbousa: a man alone is caught under yours until you leave. 2 thirty-one: nobody is hit, one man closes a point, both go the same way round.
 // Every player counts his own road: step 0 is where he starts, 18 to 23 is his home, 24 is out. -1 = hit, waiting to come in. egypt/games/Tawla.cs has the same rules for the program.
-import { int } from './table.js?v=2.2.26';
+import { int } from './table.js?v=2.2.27';
 export const spot = (kind, p, i) => p === 0 ? 23 - i : kind === 2 ? (35 - i) % 24 : i;      // from a step on the road to one of the 24 points, and back: it is its own opposite
 const SET = [[0, 2], [11, 5], [16, 3], [18, 5]], GOALS = [1, 3, 5, 7];
 export const mine = (s, p, i) => { const q = spot(s.kind, p, i), n = s.b[q]; return (p ? n < 0 ? -n : 0 : n > 0 ? n : 0) + (s.pin[q] === p + 1 ? 1 : 0); };      // all my men there, a caught one too
