@@ -1,8 +1,8 @@
 {
- "version": "2.2.27",
- "setup": "0ef19783dd953b539f544b273355bc6520814ad7ae52a49947b293269cebd2de",
- "sha256": "1884cbf984c2bcbb460544039bb0f24c03faefe65fac8719239804ab8c157ff4",
- "size": 4132352,
- "date": "2027-01-02T16:45:23.357Z",
+ "version": "2.2.28",
+ "setup": "3e5e8d6c79eaa675006edf0951ee911483a270905e3a97ddbcd907a6cff88249",
+ "sha256": "09ebd912a7e0c9b2d4db5527ab6acae9153977bf75fa0d06caa9b78c3a7e872f",
+ "size": 4143104,
+ "date": "2027-01-02T18:11:53.567Z",
  "linux": true
 }

@@ -1,5 +1,5 @@
 // Small things everybody needs: words, pictures, and putting html on the page without losing what is there.
-import WORDS from './phrases.js?v=2.2.27';
+import WORDS from './phrases.js?v=2.2.28';
 const mem = {}, store = { get(k) { try { return localStorage.getItem('play.' + k) ?? mem[k] ?? null; } catch { return mem[k] ?? null; } }, set(k, v) { mem[k] = v; try { localStorage.setItem('play.' + k, v); } catch { } }, drop(k) { delete mem[k]; try { localStorage.removeItem('play.' + k); } catch { } } };
 export { store };
 export const me = { get name() { return store.get('name') ?? ''; }, get girl() { return store.get('girl') === '1'; } };
